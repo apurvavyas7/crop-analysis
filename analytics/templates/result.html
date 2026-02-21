@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load translation_tags %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow border-0 p-4">
+        <h2 class="text-success border-bottom pb-3">{{ 'Analysis Result'|translate:current_lang }}: #{{ claim.id }}</h2>
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <img src="{{ claim.image.url }}" class="img-fluid rounded shadow" alt="Crop">
+            </div>
+            <div class="col-md-6">
+                <div class="p-3 bg-light rounded mb-3">
+                    <h5 class="text-muted small">{{ 'CROP TYPE'|translate:current_lang }}</h5>
+                    <h3 class="fw-bold text-primary">{{ claim.crop_type|title|translate:current_lang }}</h3>
+                    <small class="text-muted">{{ 'Photo Taken'|translate:current_lang }}: {{ image_date }}</small>
+                </div>
+                <div class="p-3 bg-light rounded mb-3">
+                    <h5 class="text-muted small">{{ 'CONDITION'|translate:current_lang }}</h5>
+                    <h3 class="fw-bold">{{ claim.condition|translate:current_lang }}</h3>
+                </div>
+                <div class="p-3 bg-light rounded mb-3">
+                    <h5 class="text-muted small">{{ 'CLAIM STATUS'|translate:current_lang }}</h5>
+                    <h3 class="fw-bold {% if claim.claim_status == 'Approved' %}text-success{% elif claim.claim_status == 'Rejected' %}text-danger{% else %}text-warning{% endif %}">
+                        {{ claim.claim_status|translate:current_lang }}
+                    </h3>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-6 border-end">
+                        <h6>{{ 'Damage'|translate:current_lang }}</h6>
+                        <h4 class="text-danger">{{ claim.damage_percentage }}%</h4>
+                    </div>
+                    <div class="col-6">
+                        <h6>{{ 'Est. Payout'|translate:current_lang }}</h6>
+                        <h4 class="text-success">₹{{ claim.claim_amount }}</h4>
+                    </div>
+                </div>
+                <!-- New Analytics Data -->
+                <div class="row mb-3">
+                    <div class="col-6 border-end">
+                        <h6>{{ 'Level'|translate:current_lang }}</h6>
+                        <h4>{{ claim.damage_level|translate:current_lang }}</h4>
+                    </div>
+                    <div class="col-6">
+                        <h6>{{ 'Confidence'|translate:current_lang }}</h6>
+                        <h4>{{ claim.confidence_score }}%</h4>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>{{ 'Analysis Status'|translate:current_lang }}:</strong> {{ claim.condition|translate:current_lang }} ({{ claim.confidence_score }}% {{ 'confidence'|translate:current_lang }})<br>
+                    <strong>{{ 'Claim Status'|translate:current_lang }}:</strong> {{ claim.claim_status|translate:current_lang }}
+                </div>
+                {% if claim.admin_remark %}
+                <div class="alert alert-warning">
+                    <strong>Admin Note:</strong> {{ claim.admin_remark }}
+                </div>
+                {% endif %}
+                <div class="alert {% if claim.damage_percentage > 40 %}alert-danger{% else %}alert-success{% endif %}">
+                    <strong>{{ 'Recommendation'|translate:current_lang }}:</strong><br>
+                    {% if claim.condition == 'Healthy' %}
+                    {{ 'Crop is healthy. No payout required.'|translate:current_lang }}
+                    {% elif claim.damage_percentage > 40 %}
+                    {{ 'High damage detected. Claim sent for Priority Approval.'|translate:current_lang }}
+                    {% else %}
+                    {{ 'Moderate damage detected. Partial payout recommended.'|translate:current_lang }}
+                    {% endif %}
+                </div>
+                <a href="{% url 'upload' %}" class="btn btn-success w-100">{{ 'New Analysis'|translate:current_lang }}</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

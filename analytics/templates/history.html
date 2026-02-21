@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load translation_tags %}
+{% block content %}
+<div class="card shadow border-0 p-4">
+    <h3 class="mb-4">{{ 'My History'|translate:current_lang }}</h3>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>{{ 'Date'|translate:current_lang }}</th>
+                <th>{{ 'CROP TYPE'|translate:current_lang }}</th>
+                <th>{{ 'CONDITION'|translate:current_lang }}</th>
+                <th>{{ 'CLAIM STATUS'|translate:current_lang }}</th>
+                <th>{{ 'Damage'|translate:current_lang }} %</th>
+                <th>{{ 'Est. Payout'|translate:current_lang }}</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in claims %}
+            <tr>
+                <td><small class="text-muted">#{{ c.id }}</small></td>
+                <td>{{ c.created_at|date:"M d, Y H:i" }}</td>
+                <td>{{ c.crop_type|translate:current_lang }}</td>
+                <td><span class="badge bg-info text-dark">{{ c.condition|translate:current_lang }}</span></td>
+                <td>
+                    {% if c.claim_status == 'Approved' %}
+                    <span class="badge bg-success">{{ 'Approved'|translate:current_lang }}</span>
+                    {% elif c.claim_status == 'Rejected' %}
+                    <span class="badge bg-danger">{{ 'Rejected'|translate:current_lang }}</span>
+                    {% else %}
+                    <span class="badge bg-warning text-dark">{{ 'Submitted'|translate:current_lang }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ c.damage_percentage }}%</td>
+                <td>₹{{ c.claim_amount }}</td>
+                <td>
+                    {% if c.admin_remark %}
+                    <small>{{ c.admin_remark }}</small>
+                    {% else %}
+                    <span class="text-muted">-</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

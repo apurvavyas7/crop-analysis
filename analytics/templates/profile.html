@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load translation_tags %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow border-0 mb-4">
+            <div class="card-body text-center p-5">
+                <h1 class="display-4 text-primary fw-bold">{{ user.username }}</h1>
+                <p class="text-muted mb-4">{{ user.email }}</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <span class="badge bg-light text-dark border">Joined: {{ user.date_joined|date:"M d, Y" }}</span>
+                    {% if user.is_staff %}
+                    <span class="badge bg-warning text-dark">Admin User</span>
+                    {% else %}
+                    <span class="badge bg-success">Farmer Account</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <h4 class="mb-3">{{ 'Activity Summary'|translate:current_lang }}</h4>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm bg-primary text-white text-center p-3">
+                    <h3>{{ total_claims }}</h3>
+                    <small>{{ 'Total Claims'|translate:current_lang }}</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm bg-success text-white text-center p-3">
+                    <h3>{{ approved_claims }}</h3>
+                    <small>{{ 'Approved Claims'|translate:current_lang }}</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm bg-warning text-dark text-center p-3">
+                    <h3>{{ pending_claims }}</h3>
+                    <small>{{ 'Pending Claims'|translate:current_lang }}</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm bg-danger text-white text-center p-3">
+                    <h3>{{ rejected_claims }}</h3>
+                    <small>{{ 'Rejected Claims'|translate:current_lang }}</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <a href="{% url 'history' %}" class="btn btn-outline-primary">{{ 'My History'|translate:current_lang }}</a>
+            <a href="{% url 'upload' %}" class="btn btn-outline-success">{{ 'New Analysis'|translate:current_lang }}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
